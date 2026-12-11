@@ -1,1 +1,29 @@
+Switch#conf t
+Switch(config)#hostname SW-2
+SW-2(config)#vlan 20
+SW-2(config-vlan)#name IT-TEAM
+SW-2(config-vlan)#vlan 30
+SW-2(config-vlan)#name HR-TEAM
+SW-2(config-vlan)#vlan 40
+SW-2(config-vlan)#name SERVER-R00M
+SW-2(config-vlan)#ex
+SW-2(config)#
+SW-2(config)#int f0/1
+SW-2(config-if)#sw mo tr
 
+SW-2(config-if)#switchport trunk allowed vlan 20,30,40
+SW-2(config-if)#no shut
+SW-2(config-if)#ex
+SW-2(config)#int f0/2
+SW-2(config-if)#sw mo tr
+SW-2(config-if)#switchport trunk allowed vlan 40
+SW-2(config-if)#ex
+SW-2(config)#int f0/3
+SW-2(config-if)#sw mo tr
+SW-2(config-if)#switchport trunk allowed vlan 20
+SW-2(config-if)#ex
+SW-2(config)#int f0/4
+SW-2(config-if)#sw mo tr
+SW-2(config-if)#switchport trunk allowed vlan 30
+SW-2(config-if)#ex
+SW-2(config-if)#
