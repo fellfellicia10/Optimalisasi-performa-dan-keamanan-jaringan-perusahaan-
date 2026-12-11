@@ -17,3 +17,24 @@ R1-IT(config)#access-list 1 permit 192.168.20.0 0.0.0.255
 R1-IT(config)#access-list 1 permit 192.168.30.0 0.0.0.255
 R1-IT(config)#access-list 1 permit 172.168.20.1 0.0.0.255
 R1-IT(config)#ip nat inside source list 1 int g0/0 overload
+
+
+Router>en
+Router#conf t
+Router(config)#hostname R1-IT
+R1-IT(config)#int g0/0
+R1-IT(config-if)#ip add 172.168.20.1 255.255.255.0
+R1-IT(config-if)#no shut
+R1-IT(config-if)#ex
+R1-IT(config)#int g0/1
+R1-IT(config-if)#ip add 10.10.10.1 255.255.255.0
+R1-IT(config-if)#no shut
+R1-IT(config-if)#ip route 192.168.10.0 255.255.255.0 10.10.10.2
+R1-IT(config)#ip route 192.168.20.0 255.255.255.0 10.10.10.2
+R1-IT(config)#ip route 192.168.30.0 255.255.255.0 10.10.10.2
+R1-IT(config)#ip route 172.168.20.0 255.255.255.0 10.10.10.2
+R1-IT(config)#access-list 1 permit 192.168.10.0 0.0.0.255
+R1-IT(config)#access-list 1 permit 192.168.20.0 0.0.0.255
+R1-IT(config)#access-list 1 permit 192.168.30.0 0.0.0.255
+R1-IT(config)#access-list 1 permit 172.168.20.1 0.0.0.255
+R1-IT(config)#ip nat inside source list 1 int g0/0 overload
