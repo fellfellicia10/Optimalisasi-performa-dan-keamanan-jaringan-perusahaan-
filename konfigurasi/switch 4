@@ -1,1 +1,39 @@
+#
+Switch#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#hostname SW-HR
+SW-HR(config)#
+SW-HR(config)#vlan 30
+SW-HR(config-vlan)#name HR-TEAM
+SW-HR(config-vlan)#
+SW-HR(config-vlan)#ex
+SW-HR(config)#
+SW-HR(config)#int f0/1
+SW-HR(config-if)#sw mo tr
+SW-HR(config-if)#
+SW-HR(config-if)#ex
+SW-HR(config)#int range f0/2-3
+SW-HR(config-if-range)#sw mo access
+SW-HR(config-if-range)#sw acc vlan 30
+SW-HR(config-if-range)#spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
 
+%Portfast has been configured on FastEthernet0/2 but will only
+have effect when the interface is in a non-trunking mode.
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/3 but will only
+have effect when the interface is in a non-trunking mode.
+SW-HR(config-if-range)# spanning-tree bpduguard enable
+SW-HR(config-if-range)# switchport port-security
+SW-HR(config-if-range)# switchport port-security maximum 1
+SW-HR(config-if-range)# switchport port-security mac-address sticky
+SW-HR(config-if-range)# switchport port-security violation restrict
+SW-HR(config-if-range)#
+SW-HR(config-if-range)#
