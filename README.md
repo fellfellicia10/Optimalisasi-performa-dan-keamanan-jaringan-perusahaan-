@@ -17,7 +17,8 @@ Seiring berkembangnya teknologi informasi, kebutuhan perusahaan terhadap jaringa
 
 
 # 🍙 Topologi 
-<img width="609" height="322" alt="image" src="https://github.com/user-attachments/assets/46442ccf-8e36-4d4a-846a-0698f33b9055" />
+<img width="596" height="298" alt="image" src="https://github.com/user-attachments/assets/f810cb18-7658-4b19-aede-b973c89cd7fe" />
+
 
 # 🌻 perangkat yang akan di konfigurasi
 - 5 switch
