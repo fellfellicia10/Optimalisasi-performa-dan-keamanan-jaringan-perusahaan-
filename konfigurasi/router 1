@@ -1,4 +1,3 @@
-
 Router>en
 Router#conf t
 Router(config)#hostname R1-IT
