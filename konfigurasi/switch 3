@@ -1,1 +1,37 @@
+Switch>en
+Switch#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#hostname SW-3
+SW-3(config)#hostname SW-IT
+SW-IT(config)#vlan 20
+SW-IT(config-vlan)#name IT-TEAM
+SW-IT(config-vlan)#int f0/1
+SW-IT(config-if)#sw mo tr
+SW-IT(config-if)#ex
 
+SW-IT(config)#int range f0/2-3
+SW-IT(config-if-range)#sw mo acc
+SW-IT(config-if-range)#sw acc vlan 20
+SW-IT(config-if-range)#
+SW-IT(config-if-range)#spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/2 but will only
+have effect when the interface is in a non-trunking mode.
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/3 but will only
+have effect when the interface is in a non-trunking mode.
+SW-IT(config-if-range)#spanning-tree bpduguard enable
+SW-IT(config-if-range)# switchport port-security
+SW-IT(config-if-range)# switchport port-security maximum 1
+SW-IT(config-if-range)# switchport port-security mac-address sticky
+SW-IT(config-if-range)# switchport port-security violation restrict
+SW-IT(config-if-range)# no shutdown
+SW-IT(config-if-range)#
