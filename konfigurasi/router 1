@@ -17,3 +17,4 @@ R1-IT(config)#access-list 1 permit 192.168.20.0 0.0.0.255
 R1-IT(config)#access-list 1 permit 192.168.30.0 0.0.0.255
 R1-IT(config)#access-list 1 permit 172.168.20.1 0.0.0.255
 R1-IT(config)#ip nat inside source list 1 int g0/0 overload
+
