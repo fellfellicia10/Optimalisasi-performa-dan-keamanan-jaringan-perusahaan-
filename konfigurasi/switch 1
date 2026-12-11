@@ -1,1 +1,40 @@
 
+Switch>en
+Switch#conf t
+SW-1(config)#int range f0/2-3
+SW-1(config-if-range)#sw mo acc
+SW-1(config-if-range)#sw acc vlan 10
+SW-1(config-if-range)#spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/2 but will only
+have effect when the interface is in a non-trunking mode.
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/3 but will only
+have effect when the interface is in a non-trunking mode.
+SW-1(config-if-range)#
+SW-1(config-if-range)#spanning-tree bpduguard enable
+SW-1(config-if-range)# switchport port-security
+SW-1(config-if-range)# switchport port-security maximum 1
+SW-1(config-if-range)# switchport port-security mac-address sticky
+SW-1(config-if-range)# switchport port-security violation restrict
+SW-1(config-if-range)# no shutdown
+SW-1(config-if-range)#ex
+SW-1(config)#
+SW-1(config)#int f0/1
+SW-1(config-if)#sw mo tr
+SW-1(config-if)#int f0/4
+SW-1(config-if)#sw mo tr
+
+
+SW-1(config-if)#switchport trunk allowed vlan 10,20,30,40
+SW-1(config-if)#no shut
+SW-1(config-if)#
+SW-1(config-if)#
