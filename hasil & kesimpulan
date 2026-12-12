@@ -37,5 +37,8 @@ R1-IT# ping 192.168.20.1
 
 Success rate is 100 percent (5/5)
 
-#🍪 kesimpulan# 
-  
+🍪 kesimpulan
+“Optimalisasi dan Keamanan Jaringan Perusahaan Menggunakan Segmentasi VLAN, QoS, dan Zero-Trust Access”, dapat disimpulkan bahwa penerapan teknologi jaringan tersebut bertujuan meningkatkan efisiensi, keteraturan, dan keamanan jaringan perusahaan.
+Segmentasi VLAN memungkinkan pemisahan jaringan berdasarkan departemen, yaitu Administration, IT Team, HR Team, dan Server Room sehingga pengelolaan jaringan menjadi lebih terstruktur.
+Penerapan Quality of Service (QoS) membantu mengatur prioritas lalu lintas data agar layanan penting memperoleh prioritas pengiriman. 
+Sementara itu, konsep Zero-Trust Access diterapkan melalui Access Control List (ACL), SSH, dan Port Security untuk membatasi akses berdasarkan hak dan kebutuhan masing-masing pengguna.
