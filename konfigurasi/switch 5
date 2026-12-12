@@ -1,1 +1,32 @@
+Switch#conf t
+Switch(config)#hostname SW-ROOM
+SW-ROOM(config)#vlan 40
+SW-ROOM(config-vlan)#name ROOM-SERVER
+SW-ROOM(config-vlan)#int f0/1
+SW-ROOM(config-if)#sw mo tr
+SW-ROOM(config-if)#ex
+SW-ROOM(config)#int range f0/2-3
+SW-ROOM(config-if-range)#sw mo acc
+SW-ROOM(config-if-range)#sw acc vlan 40
+SW-ROOM(config-if-range)#spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
 
+%Portfast has been configured on FastEthernet0/2 but will only
+have effect when the interface is in a non-trunking mode.
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/3 but will only
+have effect when the interface is in a non-trunking mode.
+SW-ROOM(config-if-range)#spanning-tree bpduguard enable
+SW-ROOM(config-if-range)# switchport port-security
+SW-ROOM(config-if-range)# switchport port-security maximum 1
+SW-ROOM(config-if-range)# switchport port-security mac-address sticky
+SW-ROOM(config-if-range)# switchport port-security violation restrict
+SW-ROOM(config-if-range)#
+SW-ROOM(config-if-range)#
