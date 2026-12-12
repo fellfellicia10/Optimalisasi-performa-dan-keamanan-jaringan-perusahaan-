@@ -1,0 +1,41 @@
+R1-IT# ping 10.10.10.1
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.10.10.1,
+timeout is 2 seconds:
+
+!!!!!
+
+Success rate is 100 percent (5/5)
+
+  R1-IT# show ip route
+
+Codes: C - connected, S - static
+
+Gateway of last resort is 10.10.10.1 to network 0.0.0.0
+
+C    192.168.10.0/24 is directly connected,
+     GigabitEthernet0/0.10
+
+C    10.10.10.0/30 is directly connected,
+     GigabitEthernet0/0.99
+
+C    192.168.20.0/24 is directly connected,
+     GigabitEthernet0/1.20
+
+C    192.168.30.0/24 is directly connected,
+     GigabitEthernet0/1.30
+
+C    172.16.10.0/24 is directly connected,
+     GigabitEthernet0/1.40
+
+S*   0.0.0.0/0 via 10.10.10.1
+
+R1-IT# ping 192.168.20.1
+
+!!!!!
+
+Success rate is 100 percent (5/5)
+
+#🍪 kesimpulan# 
+  
